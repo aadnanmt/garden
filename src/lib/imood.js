@@ -3,7 +3,7 @@
  */
 import { fetchWithCache, throwHttpError } from './fetch.js'
 
-const TTL = 3600000 // 1 hour
+const TTL = 3 * 60 * 60 * 1000 // 3 hour
 
 /**
  * fetch current mood from imood.com atom feed

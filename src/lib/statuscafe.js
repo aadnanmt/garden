@@ -3,7 +3,7 @@
  */
 import { fetchWithCache, throwHttpError } from './fetch.js'
 
-const TTL = 300000 // 5 minutes
+const TTL = 3 * 60 * 60 * 1000 // 3 hour
 
 /** decode HTML entities (&amp;, &#39;, &quot;, &#x27;, dll) */
 function decodeHTMLEntities(text) {

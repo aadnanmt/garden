@@ -5,7 +5,7 @@
 
 import { fetchWithCache } from './fetch.js'
 
-const TTL = 180000 // 3 minute
+const TTL = 5 * 60 * 1000 // 5 minute
 
 /**
  * btw, Libre.fm uses **same audioscrobbler API v2.0** as Last.fm

@@ -3,7 +3,7 @@
  */
 import { fetchWithCache, throwHttpError } from './fetch.js'
 
-const TTL = 1800000 // 30 minute
+const TTL = 1 * 60 * 60 * 1000 // 1 hour
 
 /**
  * fetch current weather from wttr.in
