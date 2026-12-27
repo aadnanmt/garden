@@ -3,7 +3,6 @@
  * @typedef {import('../types.js').NowPlayingResponse} NowPlayingResponse
  */
 
-import { getArtworkWithFallback } from './artwork.js'
 import { fetchWithCache } from './fetch.js'
 
 const TTL = 180000 // 3 minute
@@ -53,20 +52,14 @@ export async function getNowPlaying() {
       const nowPlayingTrack = tracks.find((t) => t['@attr']?.nowplaying === 'true')
       const trackData = nowPlayingTrack || tracks[0]
 
-      // Libre.fm returns small/medium/large image; grab "large" if available
-      const libreImage = trackData.image?.find?.((img) => img.size === 'large')?.['#text'] || ''
+      // Libre.fm image tracking disabled: always empty for emoji only mode
+      const libreImage = ''
 
-      // upgrade artwork via iTunes Search API (high quality, no auth)
-      // fall back to Libre.fm image if iTunes has no match
       const /** @type {LastFMTrack} */ track = {
           name: trackData.name,
           artist: trackData.artist['#text'],
           url: trackData.url,
-          image: await getArtworkWithFallback(
-            trackData.artist['#text'],
-            trackData.name,
-            libreImage,
-          ),
+          image: libreImage,
           nowPlaying: trackData['@attr']?.nowplaying === 'true',
           timestamp: trackData.date ? parseInt(trackData.date.uts, 10) : undefined,
         }
