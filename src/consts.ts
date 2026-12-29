@@ -15,13 +15,9 @@ export const LICENSE = {
   URL: 'https://creativecommons.org/licenses/by/4.0/',
 }
 
-/**
- * SEO defaults. OG_SIZE follows the og spec's recommended 1200x630: default
- * image ships as .webp on cdn and nothing reads its real dimensions at
- * build time, so these are declared, not measured
- */
+/* SEO defaults. OG_SIZE follows the og spec's recommended 1200x63 */
 export const SEO = {
-  DEFAULT_OG_IMAGE: `${SITE.CDN}/assets/identity/whoami.webp`,
+  DEFAULT_OG_IMAGE: `${SITE.CDN}/v1/garden/og-default.png`,
   OG_WIDTH: 1200,
   OG_HEIGHT: 630,
   LOCALE: 'en_US',
