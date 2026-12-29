@@ -20,18 +20,29 @@ interface Props {
 const { title, description, image, jsonLd } = Astro.props
 ---
 
-<!-- Global Metadata -->
+{/* Global Metadata */}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#030303">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta name="generator" content={Astro.generator}>
 
-<!-- Font preloads -->
+{/* Font preloads */}
 <link rel="preload" href={geist400} as="font" type="font/woff2" crossorigin>
 
-<!-- Theme: runs pre-paint (FOUC prevention), re-runs on ClientRouter SPA nav
-     (astro:after-swap), and follows system changes only when no stored pref -->
+{/* Verification ownership (IndieAuth) */}
+<link rel="me" href="https://github.com/aadnanmt">
+<link rel="me" href="mailto:adnan@nanoolabs.dev">
+
+{/* Endpoint Webmention */}
+<link rel="webmention" href="https://webmention.io/garden.bynan.dev/webmention">
+
+{/**
+  * Theme initialization:
+  * - runs pre-paint (FOUC prevention)
+  * - re-runs on ClientRouter SPA nav (`astro:after-swap`)
+  * - follows system changes only when no stored preference exists
+  */}
 <script is:inline>
 function applyTheme() {
   const stored = localStorage.getItem('theme')
@@ -53,7 +64,7 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () 
 
 <ClientRouter />
 
-<!-- RSS Link -->
+{/* RSS Link */}
 <link
   rel="alternate"
   type="application/rss+xml"
